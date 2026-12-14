@@ -1,17 +1,31 @@
 {
-  "name": "Cactus FSM Adisyon",
-  "short_name": "FSM POS",
-  "description": "Cactus FSM şubesi adisyon ve kasiyer sistemi",
+  "name": "Cherry House Adisyon",
+  "short_name": "Cherry House",
+  "description": "Cherry House adisyon ve kasiyer sistemi",
   "start_url": "/adisyon-fsm.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F7EDD8",
-  "theme_color": "#2C1503",
+  "background_color": "#fcf4f4",
+  "theme_color": "#4a0a1a",
   "lang": "tr",
   "id": "/adisyon-fsm.html",
-  "categories": ["business", "productivity"],
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "cherry-house-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "cherry-house.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

@@ -862,8 +862,6 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
   <div class="hdr-tabs">
     <button class="htab on" onclick="goTo('kas',this)"><span class="tico">🧾</span>Kasiyer</button>
-    <button class="htab" onclick="goTo('var',this);vardiyaGoster();" title="Vardiya giriş/çıkış ve açılış/kapanış kontrol listesi"><span class="tico">🕒</span>Vardiya</button>
-    <button class="htab htab-eylem" onclick="kartYildizAc()" title="Masadaki içecekler için sadakat yıldızı ekle"><span class="tico">⭐</span>Yıldız</button>
     <button class="htab" onclick="goTo('tuk',this)" title="Biten ürünleri işaretle"><span class="tico">🚫</span>Tükendi</button>
     <button class="htab" id="tab-rap" onclick="goTo('rap',this)"><span class="tico">📊</span>Raporlar</button>
     <button class="htab" onclick="goTo('har',this);harGoster();"><span class="tico">💸</span>Gider</button>
@@ -882,6 +880,8 @@ document.addEventListener('DOMContentLoaded', function(){
      Tarayıcıdan gelen kullanıcıda cactus_app_sube yoktur → hiç çizilmez.
      (adisyon.html ile aynı — ikisi birlikte değişmeli) -->
 <script>(function(){
+  // Cherry House kasası: şube değiştirme rozeti yok (seçicide yalnız Cactus Podyum kaldı)
+  return;
   var s=null; try{ s=localStorage.getItem('cactus_app_sube'); }catch(e){}
   if(!s) return;
   var d=document.createElement('div');
@@ -1117,7 +1117,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <select id="aktar-hedef" style="width:100%;padding:10px;border:1.5px solid var(--kr2);border-radius:8px;font-size:14px;color:var(--k1);margin-bottom:14px;background:#fff;"></select>
       <button class="kaydet-btn" onclick="masaAktar()" style="background:linear-gradient(135deg,var(--bl),var(--bl2));">⇄ Aktarımı Gerçekleştir</button>
     </div>
-    <div class="yon-sec">
+    <div class="yon-sec" style="display:none">
       <div class="yon-sec-ttl">📊 Google Sheets Entegrasyonu</div>
       <p style="font-size:13px;color:var(--k2);margin-bottom:12px;line-height:1.6;">Her ödeme bu adrese de gönderilir (Google E-Tablo yedeği). <b>Boş kaydederseniz gönderim tamamen kapanır</b> — raporlar bundan etkilenmez.</p>
       <label style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--k2);margin-bottom:5px;display:block;">Webhook URL</label>
@@ -2755,7 +2755,7 @@ function odemeOnayla(){
   const VARSAYILAN_WEBHOOK='https://script.google.com/macros/s/AKfycbyjh6acppP7P1sUO48ovi1YaTK9zOQgICcV3QO0y4f51uyz-hRH3RcYD_z0d6-VETIy/exec';
   // Anahtar hiç YOKSA varsayılan kullanılır; BOŞ kaydedildiyse gönderim bilinçli olarak KAPALIDIR
   var _whSaklanan=localStorage.getItem('cactus_webhook');
-  const webhookUrl=(_whSaklanan===null?VARSAYILAN_WEBHOOK:_whSaklanan).trim();
+  const webhookUrl=''; // Cherry House: satışlar Cactus'un Google tablosuna gönderilmez
   if(webhookUrl){
     const now=new Date();
     fetch(webhookUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({tarih:now.toLocaleDateString('tr-TR'),saat:now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),masa:'Masa '+oncekiMasa,odeme_tipi:odTipLabel,nakit_tutar:nakitTutar,kart_tutar:kartTutar,urunler:secilen.map(k=>k.ad+' x'+k.sec).join(', '),icecek_toplam:ic,yiyecek_toplam:yi,toplam:top})}).catch(()=>{});
@@ -4445,9 +4445,8 @@ if(!window.PERSONEL_MODU) setInterval(function(){gunCiroYukle();},60000);
       if(typeof renderUrunler==='function') renderUrunler();
     }).catch(function(){});
   }
-  window._stokOdemeSonrasi=function(){ setTimeout(stokYukle, 1500); };
-  setTimeout(stokYukle, 500);
-  setInterval(stokYukle, 60000);
+  // Cherry House: stok takibi kullanılmıyor (Cactus'un stok kayıtlarıydı). Rozet ve sorgu kapalı.
+  window._stokOdemeSonrasi=function(){};
 })();
 </script>
 

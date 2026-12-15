@@ -15,7 +15,6 @@
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ],
   "shortcuts": [
-    { "name": "Podyum Adisyon", "short_name": "Podyum", "url": "/adisyon.html", "description": "Podyumpark şubesi" },
-    { "name": "FSM Adisyon", "short_name": "FSM", "url": "/adisyon-fsm.html", "description": "FSM şubesi" }
+    { "name": "Podyum Adisyon", "short_name": "Podyum", "url": "/adisyon.html", "description": "Podyumpark şubesi" }
   ]
 }

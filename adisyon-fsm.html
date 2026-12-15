@@ -1126,9 +1126,17 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
     <div class="yon-sec">
       <div class="yon-sec-ttl">🔒 Güvenlik</div>
-      <p style="font-size:13px;color:var(--k2);margin-bottom:12px;line-height:1.5;">Yönet ve Raporlar şifreyle korunuyor. Varsayılan şifre: <b>1234</b> — değiştirmenizi öneririz.</p>
+      <p style="font-size:13px;color:var(--k2);margin-bottom:12px;line-height:1.5;">Yönet ve Raporlar şifreyle korunuyor. <span id="sd-durum"></span></p>
+      <div id="sd-form" style="background:var(--kr);border:1.5px solid var(--kr2);border-radius:10px;padding:12px;margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--k2);margin-bottom:8px;">🔑 Şifre Değiştir</div>
+        <input id="sd-eski" type="password" inputmode="numeric" autocomplete="off" placeholder="Mevcut şifre" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:8px;background:#fff;color:var(--k1);">
+        <input id="sd-yeni" type="password" inputmode="numeric" autocomplete="off" placeholder="Yeni şifre (en az 4 hane)" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:8px;background:#fff;color:var(--k1);">
+        <input id="sd-tekrar" type="password" inputmode="numeric" autocomplete="off" placeholder="Yeni şifre tekrar" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:6px;background:#fff;color:var(--k1);">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--k2);margin-bottom:6px;cursor:pointer;"><input id="sd-goster" type="checkbox" onchange="sifreGoster(this.checked)"> Şifreleri göster</label>
+        <div id="sd-mesaj" style="font-size:12px;min-height:16px;margin-bottom:6px;"></div>
+        <button onclick="sifreDegistir()" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--k1),var(--k2));color:var(--kr);font-size:13px;font-weight:700;">💾 Yeni Şifreyi Kaydet</button>
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button onclick="sifreDegistir()" style="flex:1;min-width:140px;padding:11px;border:1.5px solid var(--k1);border-radius:9px;background:#fff;color:var(--k1);font-size:13px;font-weight:700;">🔑 Şifre Değiştir</button>
         <button onclick="sifreCikis()" style="flex:1;min-width:140px;padding:11px;border:1.5px solid var(--k2);border-radius:9px;background:var(--kr);color:var(--k1);font-size:13px;font-weight:700;">🔒 Yetkiyi Kilitle</button>
       </div>
     </div>
@@ -1641,16 +1649,27 @@ window.sifreIptal=function(){
   document.getElementById('sifre-modal').classList.remove('on');
   window._sifreOnayCb=null;
 };
+function sifreDurumGoster(){
+  var d=document.getElementById('sd-durum'); if(!d) return;
+  if(_sifreGetir()===_sifreHash(KORUMA_VARSAYILAN)) d.innerHTML='Şu an varsayılan şifre (<b>1234</b>) kullanılıyor — aşağıdan değiştirin.';
+  else d.textContent='Şifre size özel olarak ayarlı. Tüm kasa cihazlarında aynı şifre geçerli.';
+}
+window.sifreGoster=function(ac){['sd-eski','sd-yeni','sd-tekrar'].forEach(function(id){var e=document.getElementById(id);if(e)e.type=ac?'text':'password';});};
 window.sifreDegistir=function(){
-  var eski=prompt('Mevcut şifre:');
-  if(eski===null) return;
-  if(_sifreHash(eski)!==_sifreGetir()){alert('Mevcut şifre yanlış.');return;}
-  var yeni=prompt('Yeni şifre (en az 4 karakter):');
-  if(!yeni||yeni.length<4){alert('Geçersiz şifre.');return;}
-  var yeniTekrar=prompt('Yeni şifreyi tekrar girin:');
-  if(yeni!==yeniTekrar){alert('Şifreler eşleşmiyor.');return;}
+  var e=document.getElementById('sd-eski'),y=document.getElementById('sd-yeni'),t=document.getElementById('sd-tekrar'),m=document.getElementById('sd-mesaj');
+  function hata(msg,el){m.style.color='var(--rd)';m.textContent=msg;if(el){el.focus();el.select&&el.select();}}
+  var eski=e.value,yeni=y.value.trim(),tekrar=t.value.trim();
+  if(!eski) return hata('Mevcut şifreyi girin.',e);
+  if(_sifreHash(eski)!==_sifreGetir()) return hata('Mevcut şifre yanlış.',e);
+  if(yeni.length<4) return hata('Yeni şifre en az 4 karakter olmalı.',y);
+  if(yeni===eski) return hata('Yeni şifre eskisiyle aynı.',y);
+  if(yeni!==tekrar) return hata('Yeni şifreler eşleşmiyor.',t);
   _sifreKaydet(yeni);
-  alert('✓ Şifre değiştirildi.');
+  e.value=y.value=t.value='';
+  var g=document.getElementById('sd-goster'); if(g){g.checked=false;sifreGoster(false);}
+  m.style.color='var(--gr)';m.textContent='✓ Şifre değiştirildi. Diğer kasalarda 1 dakika içinde geçerli olur.';
+  sifreDurumGoster();
+  if(typeof toast==='function')toast('🔑 Şifre değiştirildi');
 };
 window.sifreCikis=function(){_korumaKapat();if(typeof toast==='function')toast('🔒 Yetki kilitlendi');};
 
@@ -1672,7 +1691,7 @@ function goTo(id,el){
   document.querySelectorAll('.htab').forEach(t=>t.classList.remove('on'));
   document.getElementById('scr-'+id).classList.add('on');
   el.classList.add('on');
-  if(id==='yon'){menuGuncelleAnlik();renderYon();}
+  if(id==='yon'){menuGuncelleAnlik();renderYon();sifreDurumGoster();var _sm=document.getElementById('sd-mesaj');if(_sm)_sm.textContent='';}
   if(id==='tuk'){if(typeof menuGuncelleAnlik==='function')menuGuncelleAnlik();renderTukendi();}
   if(id==='rap'){renderCanliCiro();gunCiroYukle();rapGoster();rapOtomatikYenile(true);}else{rapOtomatikYenile(false);}
 }

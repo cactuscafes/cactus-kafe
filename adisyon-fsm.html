@@ -27,13 +27,13 @@
     var ov=document.createElement("div");
     ov.id="cactusGiris";
     ov.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#2c0610;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;";
-    ov.innerHTML='<div style="background:#fffafa;border:1px solid #e4607c;border-radius:12px;max-width:340px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);"><div style="font-family:Georgia,serif;font-size:20px;letter-spacing:6px;color:#4a0a1a;text-transform:uppercase;margin-bottom:4px;">Cherry House</div><div style="font-size:11px;letter-spacing:2px;color:#e4607c;text-transform:uppercase;margin-bottom:22px;">Yönetim Girişi</div><input id="cgSifre" type="password" placeholder="Parola" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #e9d3d7;border-radius:8px;font-size:15px;outline:none;margin-bottom:12px;" /><div id="cgHata" style="color:#c0392b;font-size:12px;min-height:16px;margin-bottom:10px;"></div><button id="cgBtn" style="width:100%;padding:13px;border:none;border-radius:8px;background:#4a0a1a;color:#fffafa;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Giriş</button></div>';
+    ov.innerHTML='<div style="background:#fffafa;border:1px solid #e4607c;border-radius:12px;max-width:340px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);"><div style="font-family:Georgia,serif;font-size:20px;letter-spacing:6px;color:#4a0a1a;text-transform:uppercase;margin-bottom:4px;">Cherry House</div><div style="font-size:11px;letter-spacing:2px;color:#e4607c;text-transform:uppercase;margin-bottom:22px;">Kasa Girişi</div><input id="cgSifre" type="password" placeholder="Parola" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #e9d3d7;border-radius:8px;font-size:15px;outline:none;margin-bottom:12px;" /><div id="cgHata" style="color:#c0392b;font-size:12px;min-height:16px;margin-bottom:10px;"></div><button id="cgBtn" style="width:100%;padding:13px;border:none;border-radius:8px;background:#4a0a1a;color:#fffafa;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Giriş</button></div>';
     document.body.appendChild(ov);
     var inp=ov.querySelector("#cgSifre"),btn=ov.querySelector("#cgBtn"),hata=ov.querySelector("#cgHata");
     function dene(){
       var s=inp.value; if(!s)return;
       btn.disabled=true; btn.textContent="..."; hata.textContent="";
-      _f.call(window,API+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sifre:s})})
+      _f.call(window,API+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sifre:s,sube:"fsm"})})
         .then(function(r){return r.json();})
         .then(function(d){ if(d&&d.ok&&d.token){ localStorage.setItem(TKEY,JSON.stringify({token:d.token,exp:d.exp})); location.reload(); } else { hata.textContent="Hatalı parola"; btn.disabled=false; btn.textContent="Giriş"; inp.value=""; inp.focus(); } })
         .catch(function(){ hata.textContent="Bağlantı hatası"; btn.disabled=false; btn.textContent="Giriş"; });
@@ -1136,6 +1136,17 @@ document.addEventListener('DOMContentLoaded', function(){
         <div id="sd-mesaj" style="font-size:12px;min-height:16px;margin-bottom:6px;"></div>
         <button onclick="sifreDegistir()" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--k1),var(--k2));color:var(--kr);font-size:13px;font-weight:700;">💾 Yeni Şifreyi Kaydet</button>
       </div>
+      <div id="gp-form" style="background:var(--kr);border:1.5px solid var(--kr2);border-radius:10px;padding:12px;margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--k2);margin-bottom:6px;">🚪 Kasa Giriş Parolası</div>
+        <p id="gp-durum" style="font-size:12px;color:var(--k2);line-height:1.5;margin:0 0 8px;">Uygulama açılırken sorulan parola.</p>
+        <input id="gp-eski" type="password" autocomplete="current-password" placeholder="Mevcut giriş parolası" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:8px;background:#fff;color:var(--k1);">
+        <input id="gp-yeni" type="password" autocomplete="new-password" placeholder="Yeni parola (en az 6)" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:8px;background:#fff;color:var(--k1);">
+        <input id="gp-tekrar" type="password" autocomplete="new-password" placeholder="Yeni parola tekrar" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--kr2);border-radius:8px;font-size:15px;margin-bottom:6px;background:#fff;color:var(--k1);">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--k2);margin-bottom:6px;cursor:pointer;"><input id="gp-goster" type="checkbox" onchange="girisParolaGoster(this.checked)"> Parolaları göster</label>
+        <div id="gp-mesaj" style="font-size:12px;min-height:16px;margin-bottom:6px;"></div>
+        <button id="gp-btn" onclick="girisParolaKaydet()" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--k1),var(--k2));color:var(--kr);font-size:13px;font-weight:700;">💾 Giriş Parolasını Kaydet</button>
+        <button onclick="if(confirm('Bu cihazdan çıkış yapılsın mı? Tekrar girmek için giriş parolası gerekir.'))window._cactusCikis()" style="width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--kr2);border-radius:9px;background:#fff;color:var(--k2);font-size:12px;font-weight:700;">Bu cihazdan çıkış yap</button>
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="sifreCikis()" style="flex:1;min-width:140px;padding:11px;border:1.5px solid var(--k2);border-radius:9px;background:var(--kr);color:var(--k1);font-size:13px;font-weight:700;">🔒 Yetkiyi Kilitle</button>
       </div>
@@ -1671,6 +1682,43 @@ window.sifreDegistir=function(){
   sifreDurumGoster();
   if(typeof toast==='function')toast('🔑 Şifre değiştirildi');
 };
+/* ── Kasa giriş parolası (sunucu: /auth/sube-parola) ──
+   Bu cihaz şube parolasıyla girdiyse (token "fsm~" ile başlar) mevcut parola sorulur.
+   Yönetim parolasıyla girildiyse mevcut parola gerekmez: ilk kurulum / unutulma için. */
+var GP_API='https://cactus-rapor-api.batuhanbulut.workers.dev';
+function _gpTokenObj(){try{return JSON.parse(localStorage.getItem('cactus_yonetim_token')||'null');}catch(e){return null;}}
+function _gpSubeOturumu(){var t=_gpTokenObj();return !!(t&&t.token&&t.token.indexOf(SUBE+'~')===0);}
+function girisParolaDurum(){
+  var d=document.getElementById('gp-durum'),e=document.getElementById('gp-eski'); if(!d) return;
+  var sube=_gpSubeOturumu(); e.style.display=sube?'':'none';
+  d.textContent=sube?'Uygulama açılırken sorulan parola. Değiştirince diğer kasa cihazlarında yeni parolayla tekrar giriş istenir.':'Yönetim parolasıyla girdiniz. Buradan kasanın kendi giriş parolasını belirleyebilirsiniz; mevcut parola gerekmez.';
+  if(sube) return;
+  fetch(GP_API+'/auth/sube-parola-durum?sube='+SUBE).then(function(r){return r.ok?r.json():null;}).then(function(x){
+    if(!x||!x.ok) return;
+    d.textContent+=x.var?(' Kasa parolası ayarlı'+(x.degisti?' (son değişiklik '+new Date(x.degisti).toLocaleDateString('tr-TR')+')':'')+'.'):' Kasa parolası henüz belirlenmedi.';
+  }).catch(function(){});
+}
+window.girisParolaGoster=function(ac){['gp-eski','gp-yeni','gp-tekrar'].forEach(function(id){var e=document.getElementById(id);if(e)e.type=ac?'text':'password';});};
+window.girisParolaKaydet=function(){
+  var e=document.getElementById('gp-eski'),y=document.getElementById('gp-yeni'),t=document.getElementById('gp-tekrar'),m=document.getElementById('gp-mesaj'),b=document.getElementById('gp-btn');
+  function hata(msg,el){m.style.color='var(--rd)';m.textContent=msg;if(el)el.focus();}
+  var sube=_gpSubeOturumu(),yeni=y.value,tekrar=t.value;
+  if(sube&&!e.value) return hata('Mevcut giriş parolasını girin.',e);
+  if(yeni.length<6) return hata('Yeni parola en az 6 karakter olmalı.',y);
+  if(yeni!==tekrar) return hata('Yeni parolalar eşleşmiyor.',t);
+  b.disabled=true;m.style.color='var(--k2)';m.textContent='Kaydediliyor...';
+  fetch(GP_API+'/auth/sube-parola',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sube:SUBE,eski:e.value,yeni:yeni})})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'Sunucu hatası'};});})
+    .then(function(d){
+      b.disabled=false;
+      if(!d||!d.ok) return hata((d&&d.error)||'Kaydedilemedi.');
+      if(d.token) localStorage.setItem('cactus_yonetim_token',JSON.stringify({token:d.token,exp:d.exp}));
+      e.value=y.value=t.value='';var g=document.getElementById('gp-goster');if(g){g.checked=false;girisParolaGoster(false);}
+      m.style.color='var(--gr)';m.textContent='✓ Giriş parolası kaydedildi.'+(sube?' Bu cihaz açık kalır; diğer kasalarda yeni parolayla giriş yapılır.':'');
+      girisParolaDurum();
+      if(typeof toast==='function')toast('🚪 Giriş parolası kaydedildi');
+    }).catch(function(){b.disabled=false;hata('Bağlantı hatası, tekrar deneyin.');});
+};
 window.sifreCikis=function(){_korumaKapat();if(typeof toast==='function')toast('🔒 Yetki kilitlendi');};
 
 /* Genel Özet ciro ve satış dökümü üretiyor; Gider sekmesi PIN istemediği için
@@ -1691,7 +1739,7 @@ function goTo(id,el){
   document.querySelectorAll('.htab').forEach(t=>t.classList.remove('on'));
   document.getElementById('scr-'+id).classList.add('on');
   el.classList.add('on');
-  if(id==='yon'){menuGuncelleAnlik();renderYon();sifreDurumGoster();var _sm=document.getElementById('sd-mesaj');if(_sm)_sm.textContent='';}
+  if(id==='yon'){menuGuncelleAnlik();renderYon();sifreDurumGoster();girisParolaDurum();var _sm=document.getElementById('sd-mesaj');if(_sm)_sm.textContent='';var _gm=document.getElementById('gp-mesaj');if(_gm)_gm.textContent='';}
   if(id==='tuk'){if(typeof menuGuncelleAnlik==='function')menuGuncelleAnlik();renderTukendi();}
   if(id==='rap'){renderCanliCiro();gunCiroYukle();rapGoster();rapOtomatikYenile(true);}else{rapOtomatikYenile(false);}
 }

@@ -3099,9 +3099,16 @@ async function asLoad(){
     if(token)headers['Authorization']='token '+token;
     var r=await fetch('https://api.github.com/repos/cactuscafes/cactus-kafe/contents/index.html',{headers:headers});
     var d=await r.json();
-    if(!d.content)throw new Error(d.message||'Dosya alınamadı');
-    _asGhSha=d.sha;
-    _asRawHtml=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
+    if(d.content){
+      _asGhSha=d.sha;
+      _asRawHtml=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
+    }else{
+      // Repo gizli ve token yok/geçersiz → önizleme canlı siteden; kaydederken sha token'la yeniden alınır
+      var rc=await fetch('index.html?t='+Date.now(),{cache:'no-store'});
+      if(!rc.ok)throw new Error(d.message||'Dosya alınamadı');
+      _asGhSha='';
+      _asRawHtml=await rc.text();
+    }
     // Suppress intro animation and WA button in preview
     var preview=_asRawHtml
       .replace(/(<div[^>]*class="[^"]*cactus-intro[^"]*")/,'$1 style="display:none!important;"')
@@ -3477,8 +3484,15 @@ function seLoad(pageUrl, pageFile, wrapId, stId, customSelectors){
   var st=document.getElementById(stId);
   if(st) st.textContent='Yükleniyor...';
 
-  // KAYNAK: GitHub raw — yayının birleştiği dosyanın kendisi (canlı site bayat olabilir).
-  fetch('https://raw.githubusercontent.com/cactuscafes/cactus-kafe/main/'+pageFile+'?t='+Date.now())
+  // KAYNAK: GitHub — yayının birleştiği dosyanın kendisi. Repo gizli olduğu için token'lı API ile okunur;
+  // token yoksa veya API hata verirse canlı siteden okunur (birkaç dakika bayat olabilir).
+  var ghTok=localStorage.getItem(KEYS.ghToken)||'';
+  var canlidan=function(){ return fetch(pageFile+'?t='+Date.now(),{cache:'no-store'}); };
+  (ghTok
+    ? fetch('https://api.github.com/repos/cactuscafes/cactus-kafe/contents/'+pageFile+'?ref=main',
+        {headers:{'Authorization':'token '+ghTok,'Accept':'application/vnd.github.raw'},cache:'no-store'})
+        .then(function(r){ return r.ok?r:canlidan(); }, canlidan)
+    : canlidan())
   .then(function(r){ if(!r.ok) throw new Error('Kaynak okunamadı ('+r.status+')'); return r.text(); })
   .then(function(html){
     // Head stilleri + fontlar SADECE önizleme için — yayında komple atılan işaretli pakette taşınır

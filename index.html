@@ -1535,7 +1535,7 @@ function toggleMainNav(){
       .then(function(r){return r.ok?r.json():null;})
       .then(function(d){ var u=topla(d); if(u.length) return render(u); throw 0; })
       .catch(function(){
-        fetch('https://raw.githubusercontent.com/cactuscafes/cactus-kafe/main/menu-data.json?t='+Date.now())
+        fetch('menu-data.json?t='+Date.now()) /* repo gizli: GitHub raw yerine sitenin kendi kopyası */
           .then(function(r){return r.ok?r.json():null;})
           .then(function(d){ render(topla(d)); }).catch(function(){});
       });

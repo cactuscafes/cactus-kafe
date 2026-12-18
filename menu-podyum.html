@@ -1360,10 +1360,10 @@ async function init() {
     var dk = await rk.json();
     if (dk && (dk.fsm || dk.podyum)) data = dk;
   } catch(e) {}
-  // KV boş/erişilemezse → eski yöntem (GitHub raw) fallback
+  // KV boş/erişilemezse → sitenin kendi menu-data.json kopyası (repo gizli olduğu için GitHub raw kullanılmıyor)
   if (!data) {
     try {
-      var r = await fetch('https://raw.githubusercontent.com/cactuscafes/cactus-kafe/main/menu-data.json?t=' + Date.now());
+      var r = await fetch('menu-data.json?t=' + Date.now());
       data = await r.json();
     } catch(e) { console.error('Menu yuklenemedi', e); }
   }

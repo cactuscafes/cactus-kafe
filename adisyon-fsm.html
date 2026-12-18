@@ -17,7 +17,7 @@
         var h=init.headers;
         if(h instanceof Headers){ if(tok)h.set("X-Cactus-Key",tok); }
         else { h=Object.assign({},h||{}); if(tok)h["X-Cactus-Key"]=tok; init.headers=h; }
-        return _f.call(window,input,init).then(function(r){ if(r.status===401){ r.clone().json().then(function(d){ tokenTemizle(); if(d&&d.kapali)_kapali(); else _giris(); }).catch(function(){ tokenTemizle(); _giris(); }); } return r; });
+        return _f.call(window,input,init).then(function(r){ if(r.status===423){ _kapali(); return r; } if(r.status===401){ r.clone().json().then(function(d){ tokenTemizle(); if(d&&d.kapali)_kapali(); else _giris(); }).catch(function(){ tokenTemizle(); _giris(); }); } return r; });
       }
     }catch(e){}
     return _f.apply(window,arguments);

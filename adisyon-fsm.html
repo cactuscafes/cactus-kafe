@@ -17,11 +17,22 @@
         var h=init.headers;
         if(h instanceof Headers){ if(tok)h.set("X-Cactus-Key",tok); }
         else { h=Object.assign({},h||{}); if(tok)h["X-Cactus-Key"]=tok; init.headers=h; }
-        return _f.call(window,input,init).then(function(r){ if(r.status===401){ tokenTemizle(); _giris(); } return r; });
+        return _f.call(window,input,init).then(function(r){ if(r.status===401){ r.clone().json().then(function(d){ tokenTemizle(); if(d&&d.kapali)_kapali(); else _giris(); }).catch(function(){ tokenTemizle(); _giris(); }); } return r; });
       }
     }catch(e){}
     return _f.apply(window,arguments);
   };
+  // Geçici kapatma: sunucu kapali:true dönünce giriş formu yerine bilgi ekranı
+  function _kapali(){
+    var eski=document.getElementById("cactusGiris"); if(eski)eski.remove();
+    if(!document.body) return;
+    var ov=document.createElement("div");
+    ov.id="cactusGiris";
+    ov.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#2c0610;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;";
+    ov.innerHTML='<div style="background:#fffafa;border:1px solid #e4607c;border-radius:12px;max-width:340px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);"><div style="font-family:Georgia,serif;font-size:20px;letter-spacing:6px;color:#4a0a1a;text-transform:uppercase;margin-bottom:4px;">Cherry House</div><div style="font-size:11px;letter-spacing:2px;color:#e4607c;text-transform:uppercase;margin-bottom:22px;">Kasa</div><div style="font-size:15px;color:#4a0a1a;line-height:1.5;margin-bottom:18px;">Kasa geçici olarak kapalı.</div><button id="cgTekrar" style="width:100%;padding:13px;border:none;border-radius:8px;background:#4a0a1a;color:#fffafa;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Giriş ekranı</button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#cgTekrar").addEventListener("click",function(){ ov.remove(); _giris(); });
+  }
   function _giris(){
     if(document.getElementById("cactusGiris")||!document.body) return;
     var ov=document.createElement("div");
@@ -35,7 +46,7 @@
       btn.disabled=true; btn.textContent="..."; hata.textContent="";
       _f.call(window,API+"/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sifre:s,sube:"fsm"})})
         .then(function(r){return r.json();})
-        .then(function(d){ if(d&&d.ok&&d.token){ localStorage.setItem(TKEY,JSON.stringify({token:d.token,exp:d.exp})); location.reload(); } else { hata.textContent="Hatalı parola"; btn.disabled=false; btn.textContent="Giriş"; inp.value=""; inp.focus(); } })
+        .then(function(d){ if(d&&d.ok&&d.token){ localStorage.setItem(TKEY,JSON.stringify({token:d.token,exp:d.exp})); location.reload(); } else if(d&&d.kapali){ _kapali(); } else { hata.textContent="Hatalı parola"; btn.disabled=false; btn.textContent="Giriş"; inp.value=""; inp.focus(); } })
         .catch(function(){ hata.textContent="Bağlantı hatası"; btn.disabled=false; btn.textContent="Giriş"; });
     }
     btn.addEventListener("click",dene);

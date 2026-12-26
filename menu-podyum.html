@@ -680,7 +680,7 @@ footer{padding:40px 20px 24px;}
 </style>
 <script>(function(){try{var k="cv_"+new Date().toISOString().split("T")[0],y=!localStorage.getItem(k);if(y)localStorage.setItem(k,"1");fetch("https://cactus-rapor-api.batuhanbulut.workers.dev/ziyaret/kaydet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sayfa:location.pathname,yeni:y})}).catch(function(){});}catch(e){}})();</script>
 <script src="site-ayarlar.js?v=3" defer></script>
-<script src="menu-i18n.js?v=6"></script>
+<script src="menu-i18n.js?v=7"></script>
 </head>
 <body>
 
@@ -1208,7 +1208,7 @@ async function init() {
       // Web formatı:    aynı yapı + her urune emoji/foto eklenmiş hali. Direkt atayabiliriz.
       var podPer={};
       // Adisyonda fotoğrafı olmayan ürünlere sitede duran görsel (adisyondan foto yüklenirse o geçerli olur)
-      var YEREL_FOTO={'m1':'foto-su-pet.jpg','waffle_1786556723044':'foto-tatli-kampanya.jpg', // Tatlı Kampanyası: Classic waffle + Iced Flat White
+      var YEREL_FOTO={'m1':'foto-su-pet.jpg','m3':'foto-enerji.jpg','waffle_1786556723044':'foto-tatli-kampanya.jpg', // Tatlı Kampanyası: Classic waffle + Iced Flat White
         'so10':'https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376456782-dvmez1zqggb.jpg'}; // Ice Filtre = Ice Americano görseli
       // Kartlarda oynayan menü videoları (Gemini Veo): menu-video.json → {ürünId: 'dosya-yolu-uzantısız'}
       // Arka plandaki 'menu-hareketli' görevi yeni video ekledikçe bu dosyayı günceller

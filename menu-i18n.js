@@ -129,6 +129,7 @@
     'İnce ekmek + kaşar + sucuk.': 'Thin bread with kaşar cheese and sucuk.',
     'Soğuk kaynak suyu.': 'Chilled spring water.',
     'Karbonatlı maden suyu.': 'Sparkling mineral water.',
+    'Red Bull veya Monster': 'Red Bull or Monster',
 
     // ── Servis bilgisi ──
     '350 ml plastik bardak': '350 ml plastic cup',

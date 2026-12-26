@@ -680,7 +680,7 @@ footer{padding:40px 20px 24px;}
 </style>
 <script>(function(){try{var k="cv_"+new Date().toISOString().split("T")[0],y=!localStorage.getItem(k);if(y)localStorage.setItem(k,"1");fetch("https://cactus-rapor-api.batuhanbulut.workers.dev/ziyaret/kaydet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sayfa:location.pathname,yeni:y})}).catch(function(){});}catch(e){}})();</script>
 <script src="site-ayarlar.js?v=3" defer></script>
-<script src="menu-i18n.js?v=5"></script>
+<script src="menu-i18n.js?v=6"></script>
 </head>
 <body>
 
@@ -978,10 +978,9 @@ biletCiz(3,0,null,'biletDolapMenu');
 <div id="menu-podyum">
   <!-- DÖNME DOLAP: kategoriler. 3B model: dolap-menu/dolap3d.js -->
   <style>
-  .dm{position:relative;overflow:hidden;margin:0;padding:26px 0 0;text-align:center;color:#f6efdf;background:radial-gradient(ellipse 90% 60% at 50% 46%,#24513b 0%,#14321f 45%,#0b1d12 100%)}
+  .dm{position:relative;overflow:hidden;margin:0;padding:18px 0 0;text-align:center;color:#f6efdf;background:radial-gradient(ellipse 90% 60% at 50% 46%,#24513b 0%,#14321f 45%,#0b1d12 100%)}
   .dm[hidden]{display:none}
-  .dm h2{position:relative;z-index:2;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(27px,3.4vw,40px);line-height:1.15}
-  .dm-alt{position:relative;z-index:2;font-size:14px;margin-top:5px;color:rgba(246,239,223,.72)}
+  .dm-alt{position:relative;z-index:2;font-size:15px;color:rgba(246,239,223,.72)}
   .dm-sahne{position:relative;width:100%;max-width:680px;height:min(118vw,600px);margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   .dm-sahne.tut{cursor:grabbing}
   .dm-sahne canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
@@ -993,11 +992,10 @@ biletCiz(3,0,null,'biletDolapMenu');
   @media(min-width:769px){.dm-adlar button{font-size:16px}}
   </style>
   <section class="dm" id="dolap-menu" aria-label="Kategoriler">
-    <h2>Dönme dolaba bin</h2>
-    <p class="dm-alt">Çevir, bir kabine dokun.</p>
+    <p class="dm-alt">Dolabı çevir, bir kabine dokun</p>
     <div class="dm-sahne" id="dmSahne"><div class="dm-adlar" id="dmAdlar"></div></div>
   </section>
-  <script type="module" src="dolap-menu/dolap3d.js?v=10"></script>
+  <script type="module" src="dolap-menu/dolap3d.js?v=11"></script>
   <div class="cat-list" id="cat-list-podyum"></div>
 </div>
 
@@ -1773,8 +1771,8 @@ function kampanyaAc(){
   var bg=document.getElementById('kampanyaBg');
   if(!bg) return;
   var go=function(a){
-    if(a&&a.popup_podyum){
-      if(a.popup_podyum.acik===false) return;                 // admin kapattı
+    if(!a||!a.popup_podyum||a.popup_podyum.acik!==true) return; // yalnız ayardan açıkça açıldıysa
+    if(a.popup_podyum){
       if(a.popup_podyum.bitis&&new Date(a.popup_podyum.bitis+'T23:59:59')<new Date()) return; // süresi doldu
     }
     bg.classList.add('on');

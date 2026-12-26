@@ -75,23 +75,23 @@ function kur() {
   teker.add(birles([mil, flans(Z), flans(-Z)], altin));
   const kapak = new T.Mesh(new T.SphereGeometry(0.052, 32, 16), altin); kapak.scale.z = 0.5; kapak.position.z = 0.21; sahne.add(kapak);
 
-  // ── Ampuller: kollarda ve çemberde sıra sıra, renk dalgası dışa doğru yürür ──
+  // ── LED şeritler: kollarda ve çemberde; renk göbekten dışa doğru yayılır ──
   const yer = [], faz = [], boy = [];
   const ekle = (p, f, b) => { yer.push(p.x, p.y, p.z); faz.push(f); boy.push(b); };
-  for (let i = 0; i < KOL; i++) for (let k = 0; k < 8; k++) { const r = 0.34 + k * 0.077; ekle(kutup(r, i / KOL * Math.PI * 2, Z + 0.012), r, 0.62); }
-  for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; ekle(kutup(1, a, Z + 0.018), 1 + (i % 6) * 0.03, 1); if (i % 2) ekle(kutup(1, a, -Z - 0.014), 1, 0.6); }
+  for (let i = 0; i < KOL; i++) for (let k = 0; k < 24; k++) { const r = 0.12 + k * 0.0372; ekle(kutup(r, i / KOL * Math.PI * 2, Z + 0.012), r, 0.8); if (k % 2) ekle(kutup(r, i / KOL * Math.PI * 2, -Z - 0.012), r, 0.5); }
+  for (let i = 0; i < 176; i++) { const a = i / 176 * Math.PI * 2; ekle(kutup(1, a, Z + 0.018), 1, 1.12); if (i % 2) ekle(kutup(1, a, -Z - 0.014), 1, 0.7); }
   const ag = new T.BufferGeometry();
   ag.setAttribute('position', new T.BufferAttribute(new Float32Array(yer), 3));
   ag.setAttribute('faz', new T.BufferAttribute(new Float32Array(faz), 1));
   ag.setAttribute('boy', new T.BufferAttribute(new Float32Array(boy), 1));
   const isik = new T.ShaderMaterial({
     transparent: true, depthWrite: false, blending: T.AdditiveBlending, premultipliedAlpha: true,
-    uniforms: { t: { value: 0 }, olcek: { value: 1 }, r1: { value: new T.Color(0x35b6ff) }, r2: { value: new T.Color(0x35b6ff) } },
-    vertexShader: 'attribute float faz;attribute float boy;uniform float t,olcek;uniform vec3 r1,r2;varying vec3 vr;varying float vp;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=boy*olcek/-m.z;vr=mix(r1,r2,smoothstep(0.,.35,t*1.35-faz));vp=.72+.28*sin(faz*15.-t*2.4);}',
+    uniforms: { t: { value: 0 }, z: { value: 0 }, olcek: { value: 1 }, r1: { value: new T.Color(0x35b6ff) }, r2: { value: new T.Color(0x35b6ff) } },
+    vertexShader: 'attribute float faz;attribute float boy;uniform float t,z,olcek;uniform vec3 r1,r2;varying vec3 vr;varying float vp;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=boy*olcek/-m.z;vr=mix(r1,r2,smoothstep(0.,.3,t*.75-faz));vp=.82+.18*sin(faz*13.-z*3.);}',
     fragmentShader: 'varying vec3 vr;varying float vp;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float c=smoothstep(.17,.07,d),h=pow(1.-d,3.);vec3 k=mix(vr,vec3(1.),c*.8)*(c+h*.62)*vp;gl_FragColor=vec4(k,min(1.,max(k.r,max(k.g,k.b))*.45));}'
   });
   const ampul = new T.Points(ag, isik); ampul.frustumCulled = false; teker.add(ampul);
-  const DALGA = [0xffb45c]; let dalgaI = 0, dalgaT = 0;
+  const DALGA = [0xffa63d, 0xfff1d6, 0x3fe39a]; let dalgaI = 0, dalgaT = 0, ledZ = 0;
 
   // ── Kabin: şemsiye çatı, askı, tekne; içinde kategorinin fotoğrafı ──
   const KR = 0.222, KY = -0.305, FR = 0.79; // kapsül yarıçapı, askıdan merkeze
@@ -177,7 +177,7 @@ function kur() {
     cizici.setSize(G, Y, false); kamera.aspect = G / Y;
     const yv = Math.tan(kamera.fov * Math.PI / 360), uz = Math.max(2.98 / 2 / yv, 2.62 / 2 / (yv * kamera.aspect)) + 0.35;
     kamera.userData.uz = uz; kamera.updateProjectionMatrix();
-    isik.uniforms.olcek.value = 0.075 * Y * cizici.getPixelRatio() / (2 * yv); iste();
+    isik.uniforms.olcek.value = 0.105 * Y * cizici.getPixelRatio() / (2 * yv); iste();
   }
   function kameraYer() {
     const uz = kamera.userData.uz || 6, a = 0.27 + yaw;
@@ -198,8 +198,9 @@ function kur() {
     }
     const w = (aci - eski) / dt; sal += (T.MathUtils.clamp(-w * 130, -0.3, 0.3) - sal) * (1 - Math.exp(-dt / 160)); if (Math.abs(sal) < 1e-3) sal = 0;
     yaw += (T.MathUtils.clamp(w * 45, -0.16, 0.16) - yaw) * (1 - Math.exp(-dt / 300));
-    if (!AZ) { dalgaT += dt / 1000;  }
-    isik.uniforms.t.value = dalgaT; isik.uniforms.r1.value.setHex(DALGA[dalgaI], ''); isik.uniforms.r2.value.setHex(DALGA[(dalgaI + 1) % DALGA.length], '');
+    if (!AZ) { dalgaT += dt / 1000; ledZ += dt / 1000; if (dalgaT > 6) { dalgaT = 0; dalgaI = (dalgaI + 1) % DALGA.length; } }
+    isik.uniforms.z.value = ledZ; isik.uniforms.t.value = dalgaT; isik.uniforms.r1.value.setHex(DALGA[dalgaI], ''); isik.uniforms.r2.value.setHex(DALGA[(dalgaI + 1) % DALGA.length], '');
+    gobek.color.copy(isik.uniforms.r1.value).lerp(isik.uniforms.r2.value, Math.min(1, dalgaT * 0.75));
     kameraYer(); teker.rotation.z = -aci;
     const kutu = [];
     kabinler.forEach((k, i) => {

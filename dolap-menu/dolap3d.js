@@ -5,7 +5,7 @@ import * as T from './three-dolap.min.js?v=1';
 
 const bolum = document.getElementById('dolap-menu'), sahneEl = document.getElementById('dmSahne'), adlarEl = document.getElementById('dmAdlar');
 const AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const FOTO = { waffle: 'waffle-classic', kokteyl: 'kokteyl-zeus', sicak: 'sicak', soguk: 'soguk', vitamin: 'serinletici-limonata', tatlilar: 'tatlilar', cay: 'cay', tost: 'tost', mesrubat: 'mesrubat' };
+const FOTO = { waffle: 'waffle', kokteyl: 'kokteyl', sicak: 'sicak', soguk: 'soguk', vitamin: 'serinletici', tatlilar: 'waffle', cay: 'cay', tost: 'tost', mesrubat: 'mesrubat' };
 const KOL = 16, Z = 0.085, KZ = 0.3;
 
 try { kur(); } catch (e) { console.warn('dolap3d', e); bolum.hidden = true; }
@@ -94,7 +94,7 @@ function kur() {
   const DALGA = [0xffa63d, 0xfff1d6, 0x3fe39a]; let dalgaI = 0, dalgaT = 0, ledZ = 0;
 
   // ── Kabin: şemsiye çatı, askı, tekne; içinde kategorinin fotoğrafı ──
-  const KR = 0.222, KY = -0.305, FR = 0.79; // kapsül yarıçapı, askıdan merkeze
+  const KR = 0.222, KY = -0.305, FR = 0.83; // kapsül yarıçapı, askıdan merkeze
   // Önünde yuvarlak pencere açık mine küre (kutbu +z)
   const PEN = Math.asin(FR), PZ = KR * Math.cos(PEN);
   const govdeG = new T.SphereGeometry(KR, 64, 32, 0, Math.PI * 2, PEN, Math.PI - PEN); govdeG.rotateX(Math.PI / 2);
@@ -104,7 +104,7 @@ function kur() {
   const askiG = T.mergeGeometries([boru(v(0, 0, -0.2), v(0, 0, 0.012), 0.01, 12), boru(v(0, 0, 0), v(0, KY + KR, 0), 0.0075, 10), new T.SphereGeometry(0.02, 18, 12), halka(0.42, 0.006), halka(Math.PI - 0.42, 0.006), topuz].map(g => g.index ? g : g));
   const emaye = new T.MeshStandardMaterial({ color: 0x2a6a4a, metalness: 0.35, roughness: 0.2, side: T.DoubleSide });
   // Cam: fotoğrafın önünde yumuşak parlama
-  const camC = document.createElement('canvas'); camC.width = camC.height = 128; { const x = camC.getContext('2d'), g = x.createLinearGradient(10, 0, 90, 128); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(0.32, 'rgba(255,255,255,.06)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.3)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
+  const camC = document.createElement('canvas'); camC.width = camC.height = 128; { const x = camC.getContext('2d'), g = x.createLinearGradient(10, 0, 90, 128); g.addColorStop(0, 'rgba(255,255,255,.34)'); g.addColorStop(0.32, 'rgba(255,255,255,.06)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.14)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
   const camM = new T.MeshBasicMaterial({ map: new T.CanvasTexture(camC), transparent: true, toneMapped: false, depthWrite: false });
   const yukleyici = new T.TextureLoader();
 
@@ -113,7 +113,7 @@ function kur() {
     const sube = window.AKTIF_SUBE || 'podyum', liste = document.getElementById('cat-list-' + sube); if (!liste) return [];
     return [...liste.querySelectorAll('.cat-section[data-kat]')].map(k => {
       const id = k.id.replace(/^cat-/, '').replace('-' + sube, '');
-      return { el: k.id, id, ad: k.dataset.kat.replace(/^[^\p{L}\p{N}]+/u, '').trim(), foto: 'dolap-menu/' + (FOTO[id] || 'waffle-classic') + '.jpg' };
+      return { el: k.id, id, ad: k.dataset.kat.replace(/^[^\p{L}\p{N}]+/u, '').trim(), foto: 'dolap-menu/k-' + (FOTO[id] || 'waffle') + '.jpg' };
     }).filter(k => k.ad);
   }
   function kabinKur() {
@@ -128,7 +128,7 @@ function kur() {
       const foto = new T.Group(); foto.position.set(0, KY, 0);
       const cam = new T.Mesh(disk, camM); cam.position.z = 0.004; cam.renderOrder = 2;
       const resim = new T.Mesh(disk, new T.MeshBasicMaterial({ map: doku, toneMapped: false })), cer = new T.Mesh(cember, altin);
-      resim.position.z = PZ - 0.012; cam.position.z = PZ - 0.008; cer.position.z = PZ;
+      resim.position.z = PZ - 0.003; cam.position.z = PZ - 0.001; cer.position.z = PZ;
       foto.add(new T.Mesh(govdeG, emaye), resim, cam, cer);
       g.add(new T.Mesh(askiG, altin), foto);
       g.scale.setScalar(olc); sahne.add(g);
@@ -205,7 +205,7 @@ function kur() {
     const kutu = [];
     kabinler.forEach((k, i) => {
       const a = aci + i * ADIM + Math.PI;
-      k.g.position.set(Math.sin(a), Math.cos(a), KZ); k.g.rotation.z = sal; k.foto.rotation.y = Math.atan2(kamera.position.x - k.g.position.x, kamera.position.z - KZ);
+      k.g.position.set(Math.sin(a), Math.cos(a), KZ); k.g.rotation.z = sal; k.g.updateMatrixWorld(); k.foto.lookAt(kamera.position); k.foto.rotateZ(sal); // pencere her kabinde kürenin tam ortasında
     });
     sahne.updateMatrixWorld(); kamera.updateMatrixWorld();
     kabinler.forEach(k => {

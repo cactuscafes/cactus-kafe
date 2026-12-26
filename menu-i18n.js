@@ -58,6 +58,13 @@
     'Lotus Pasta': 'Lotus Cake',
     'Dubai Spoonful': 'Dubai Spoonful',
     'Buzlu Bardak': 'Cup of Ice',
+    'Ekstralar': 'Extras',
+    'Ekstra Shot Espresso': 'Extra Espresso Shot',
+    'Ekstra Şurup': 'Extra Syrup',
+    'Sütlü Ice Filtre': 'Iced Filter Coffee with Milk',
+    'Ballı Süt': 'Milk with Honey',
+    'Hibiskus, Kuşburnu': 'Hibiscus & Rosehip Tea',
+    'Mavi Kelebek Çayı': 'Blue Butterfly Tea',
     'Salep': 'Salep (Orchid Milk Drink)',
 
     // ── Ürün açıklamaları ──
@@ -91,7 +98,7 @@
     'Espresso + vanilya + soğuk süt.': 'Espresso, vanilla and cold milk.',
     'Soğuk demleme filtre kahve.': 'Cold brew filter coffee.',
     'Karpuz, limonata, çilek': 'Watermelon, lemonade, strawberry',
-    'kuzukulağı, limon': 'Sorrel and lemon',
+    'Kuzukulağı, limon': 'Sorrel and lemon',
     'Mango, hindistan cevizi, tarçın': 'Mango, coconut, cinnamon',
     'Acı portakal, çilek, karanfil': 'Bitter orange, strawberry, clove',
     'Soda + limon + tuz': 'Sparkling water, lemon and salt',
@@ -100,22 +107,22 @@
     'Çikolata, çilek, vanilya': 'Chocolate, strawberry or vanilla',
     'Ev yapımı': 'Homemade',
     'Ev yapımı limonata + çilek': 'Homemade lemonade with strawberry',
-    'Çilek, muz, sütlü çikolata, beyaz çikolata, oreo parçacıkları':
+    'Çilek, muz, sütlü çikolata, beyaz çikolata, Oreo parçacıkları':
       'Strawberry, banana, milk chocolate, white chocolate, Oreo crumbs',
-    'Çilek, muz, sütlü çikolata, antep fıstığı çikolata, kadayıf parçacıkları':
+    'Çilek, muz, sütlü çikolata, antep fıstıklı çikolata, kadayıf parçacıkları':
       'Strawberry, banana, milk chocolate, pistachio chocolate, kadayıf crumbs',
     'Çilek, muz, bitter çikolata, pasta süslemeleri':
       'Strawberry, banana, dark chocolate, sprinkles',
-    'Çilek, muz, karamel çikolata, sütlü çikolata, lotus parçacıkları':
+    'Çilek, muz, karamel çikolata, sütlü çikolata, Lotus parçacıkları':
       'Strawberry, banana, caramel chocolate, milk chocolate, Lotus crumbs',
     'Taze ihlamur çiçeği demlemesi.': 'Freshly brewed linden blossom.',
     'Taze adaçayı yapraklarından.': 'From fresh sage leaves.',
     'Melisa + hafif limon aroması.': 'Lemon balm with a hint of citrus.',
-    'Hibiskus çiçeği, ekşimsi.': 'Hibiscus flower, pleasantly tart.',
+    'Hibiskus ve kuşburnu, ekşimsi.': 'Hibiscus and rosehip, pleasantly tart.',
     'Papatya çiçeği demlemesi.': 'Brewed chamomile flowers.',
     'Hafif demlenmiş, antioksidan.': 'Lightly brewed, rich in antioxidants.',
     'Tarçın + karanfil + zencefil.': 'Cinnamon, clove and ginger.',
-    'Butterfly pea flower, renk değiştirir.': 'Butterfly pea flower — changes colour.',
+    'Mavi kelebek çiçeği demlemesi, renk değiştirir.': 'Butterfly pea flower — changes colour.',
     'İnce ekmek + kaşar peyniri.': 'Thin bread with kaşar cheese.',
     'İnce ekmek + sucuk.': 'Thin bread with Turkish sucuk sausage.',
     'İnce ekmek + kaşar + sucuk.': 'Thin bread with kaşar cheese and sucuk.',
@@ -124,6 +131,7 @@
 
     // ── Servis bilgisi ──
     '350 ml plastik bardak': '350 ml plastic cup',
+    '8 oz karton bardak': '8 oz paper cup',
 
     // ── Sabit arayüz metinleri ──
     'Dijital Sadakat Kartı': 'Digital Loyalty Card',
@@ -163,7 +171,7 @@
   };
 
   window.TCesit = function (n) {
-    return n + (dil === 'en' ? ' items' : ' cesit');
+    return n + (dil === 'en' ? ' items' : ' çeşit');
   };
 
   // Sabit sayfa metinleri — seçici → {tr, en} (html:true ise innerHTML)

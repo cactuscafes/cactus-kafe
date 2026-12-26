@@ -144,7 +144,10 @@ nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid va
 @keyframes upopIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .upop-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;z-index:2;display:flex;align-items:center;justify-content:center;}
 .upop-img{width:100%;aspect-ratio:1;overflow:hidden;background:#f5f5f5;}
-.upop-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.upop-img img,.upop-img video{width:100%;height:100%;object-fit:cover;display:block;}
+.product-img-wrap{position:relative;}
+.oynat{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,40,28,.82);pointer-events:none;}
+.oynat::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;}
 .upop-emoji{width:100%;height:220px;display:flex;align-items:center;justify-content:center;font-size:72px;background:#f8f6f2;}
 .upop-body{padding:24px 28px 36px;}
 .upop-name{font-family:'Fraunces',serif;font-size:30px;font-weight:400;line-height:1.15;margin-bottom:10px;}
@@ -679,7 +682,7 @@ body:has(.kampanya-bg.on) a[aria-label="Instagram"],body:has(.kampanya-bg.on) a[
 </style>
 <script>(function(){try{var k="cv_"+new Date().toISOString().split("T")[0],y=!localStorage.getItem(k);if(y)localStorage.setItem(k,"1");fetch("https://cactus-rapor-api.batuhanbulut.workers.dev/ziyaret/kaydet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sayfa:location.pathname,yeni:y})}).catch(function(){});}catch(e){}})();</script>
 <script src="site-ayarlar.js?v=3" defer></script>
-<script src="menu-i18n.js?v=3"></script>
+<script src="menu-i18n.js?v=4"></script>
 </head>
 <body>
 
@@ -830,8 +833,8 @@ body:has(.kampanya-bg.on) a[aria-label="Instagram"],body:has(.kampanya-bg.on) a[
      metnini değiştirse bile kaybolmasın. -->
 <div id="promoMarquee" role="marquee" aria-label="Duyuru: Bubble waffle kaseleri · 7 yıldıza 1 bedava içecek — sadakat kartı" onclick="location.href='kart.html'" style="position:fixed;left:0;right:0;top:60px;z-index:998;overflow:hidden;height:34px;display:flex;align-items:center;background:linear-gradient(90deg,#1a3010,#2d5a27);color:#fdfaf3;border-bottom:1px solid rgba(255,255,255,.10);box-shadow:0 4px 14px rgba(0,0,0,.10);cursor:pointer;">
   <div class="pm-track" style="display:flex;flex:none;white-space:nowrap;will-change:transform;animation:pmScroll 24s linear infinite;">
-    <span class="pm-seg" style="display:inline-block;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.3px;"><img class="pm-logo" src="logo-marquee.png" alt="Cactus Kafe">🧇&nbsp;&nbsp;YENİ: Bubble waffle kaseleri — taptaze çilek, muz ve bol sos&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🥤&nbsp;&nbsp;Waffle + dilediğin içecek birlikte 600₺&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🍓&nbsp;&nbsp;Günlük taze, siparişinle hazırlanır&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🎖️&nbsp;&nbsp;7 yıldız = 1 bedava içecek — dokun, sadakat kartını oluştur&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span>
-    <span class="pm-seg" aria-hidden="true" style="display:inline-block;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.3px;"><img class="pm-logo" src="logo-marquee.png" alt="" aria-hidden="true">🧇&nbsp;&nbsp;YENİ: Bubble waffle kaseleri — taptaze çilek, muz ve bol sos&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🥤&nbsp;&nbsp;Waffle + dilediğin içecek birlikte 600₺&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🍓&nbsp;&nbsp;Günlük taze, siparişinle hazırlanır&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🎖️&nbsp;&nbsp;7 yıldız = 1 bedava içecek — dokun, sadakat kartını oluştur&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span>
+    <span class="pm-seg" style="display:inline-block;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.3px;"><img class="pm-logo" src="logo-marquee.png" alt="Cactus Kafe">🧇&nbsp;&nbsp;YENİ: Bubble waffle kaseleri — taptaze çilek, muz ve bol sos&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🥤&nbsp;&nbsp;Waffle + dilediğin içecek birlikte 450₺&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🍓&nbsp;&nbsp;Günlük taze, siparişinle hazırlanır&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🎖️&nbsp;&nbsp;7 yıldız = 1 bedava içecek — dokun, sadakat kartını oluştur&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span>
+    <span class="pm-seg" aria-hidden="true" style="display:inline-block;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.3px;"><img class="pm-logo" src="logo-marquee.png" alt="" aria-hidden="true">🧇&nbsp;&nbsp;YENİ: Bubble waffle kaseleri — taptaze çilek, muz ve bol sos&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🥤&nbsp;&nbsp;Waffle + dilediğin içecek birlikte 450₺&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🍓&nbsp;&nbsp;Günlük taze, siparişinle hazırlanır&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;🎖️&nbsp;&nbsp;7 yıldız = 1 bedava içecek — dokun, sadakat kartını oluştur&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 <style>
@@ -1215,7 +1218,7 @@ biletCiz(3,0,null,'biletDolapMenu');
       <p class="kampanya-sub">Sıcacık bubble waffle, taptaze çilek ve muz, üstüne dilediğin sos. Her kase siparişinle hazırlanır.</p>
       <div class="kampanya-icecek">
         <span class="kampanya-icecek-txt">Waffle + dilediğin içecek</span>
-        <span class="kampanya-icecek-fiyat"><i class="kampanya-yalnizca">birlikte</i><b>600₺</b></span>
+        <span class="kampanya-icecek-fiyat"><i class="kampanya-yalnizca">birlikte</i><b>450₺</b></span>
       </div>
       <button class="kampanya-cta" onclick="kampanyaWafflelara()">Waffle'lara Bak</button>
     </div>
@@ -1483,15 +1486,19 @@ function renderMenu(sube) {
     cay:['#3e7d46','#e6f3e7'], tost:['#8a5a36','#f3e9df']
   };
   var YEDEK_RENK=[['#2d5a27','#e9f1e7'],['#b47b3c','#f6ead8'],['#2e7fa8','#e3f2fa'],['#c2447e','#fbe6f1'],['#d97a1f','#fdeedd']];
+  // Waffle'lar: kartta bitmiş hali durur, dokununca açılan pencerede yapılış videosu oynar
+  var BITMIS_FOTO={w1:'video-menu/classic-bubble-waffle-bitmis.jpg',w2:'video-menu/dubai-bubble-waffle-bitmis.jpg',w3:'video-menu/bitter-bubble-waffle-bitmis.jpg',w4:'video-menu/caramel-bubble-waffle-bitmis.jpg'};
   catListEl.innerHTML = katData.map(function(kat, katIdx) {
     var urunler=(kat.urunler||[]).filter(function(u){ return !u.gizli; });
     var katEmoji=(String(kat.label||'').match(/^([\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}️‍]+)/u)||['',''])[1].trim();
     if (!urunler.length) return '';
     var uH=urunler.map(function(u){
       var pidx = POPUP_DATA.length;
-      POPUP_DATA.push({ad:T(u.ad),fiyat:u.fiyat||'',aciklama:T(u.aciklama||''),foto:u.foto||'',emoji:u.emoji||'',servis:T(u.servis||''),kalori:u.kalori||'',alerjen:(Array.isArray(u.alerjen)?u.alerjen:[])});
+      var bitmis=u.video?BITMIS_FOTO[u.id]:'';
+      POPUP_DATA.push({ad:T(u.ad),fiyat:u.fiyat||'',aciklama:T(u.aciklama||''),foto:bitmis||u.foto||'',video:bitmis?u.video:'',emoji:u.emoji||'',servis:T(u.servis||''),kalori:u.kalori||'',alerjen:(Array.isArray(u.alerjen)?u.alerjen:[])});
       var img=u.foto?'<img src="'+u.foto+'" alt="'+u.ad+'" loading="lazy" onload="this.classList.add(\'loaded\')">':'<div class="product-emoji-placeholder">'+(u.emoji||katEmoji||'')+'</div>';
-      if(u.video) img='<video class="product-video" muted loop playsinline preload="none" poster="'+u.video+'.jpg" data-src="'+u.video+'.mp4" aria-label="'+u.ad+'"></video>';
+      if(bitmis) img='<img src="'+bitmis+'" alt="'+u.ad+'" loading="lazy" onload="this.classList.add(\'loaded\')"><span class="oynat" aria-hidden="true"></span>';
+      else if(u.video) img='<video class="product-video" muted loop playsinline preload="none" poster="'+u.video+'.jpg" data-src="'+u.video+'.mp4" aria-label="'+u.ad+'"></video>';
       // ── Rozet (Popüler / Yeni / Mevsim) — ürün etiketine göre ──
       var rozet='';
       if(u.tukendi) rozet='<span class="product-badge badge-tukendi">⛔ Tükendi</span>';
@@ -2054,7 +2061,11 @@ function upopAc(idx) {
   var u = POPUP_DATA[idx];
   if (!u) return;
   var imgDiv = document.getElementById('upopImg');
-  if (u.foto) {
+  if (u.video) {
+    imgDiv.className = 'upop-img';
+    imgDiv.innerHTML = '<video src="'+u.video+'.mp4" poster="'+u.foto+'" muted loop playsinline autoplay aria-label="'+u.ad+' yapılışı"></video>';
+    var vd=imgDiv.firstChild; vd.muted=true; var oy=vd.play(); if(oy&&oy.catch) oy.catch(function(){});
+  } else if (u.foto) {
     imgDiv.className = 'upop-img';
     imgDiv.innerHTML = '<img src="'+u.foto+'" alt="'+u.ad+'" onload="this.classList.add(\'loaded\')">';
   } else {
@@ -2081,6 +2092,7 @@ function upopKapat() {
   document.body.style.overflow = '';
   var img=document.querySelector('#upopImg.upop-img');
   if(img) img.classList.remove('zoomed');
+  var vd=document.querySelector('#upopImg video'); if(vd) vd.pause();
 }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ upopKapat(); isBasvuruKapat(); if(typeof kampanyaKapat==='function') kampanyaKapat(); } });
 // Kampanya popup — açıkken odağı içeride tut (focus-trap)

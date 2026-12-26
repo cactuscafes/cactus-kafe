@@ -340,7 +340,7 @@ footer{padding:40px 20px 24px;}
 .kb-ic button:focus-visible{outline:2px solid #2d5a27;outline-offset:-4px;}
 .cat-section{scroll-margin-top:calc(var(--nav,71px) + 47px);}
 
-/* Ekstralar: kart yerine satır */
+/* Ekstralar ve fotoğrafsız tostlar: kart yerine satır */
 .urun-liste{grid-column:1/-1;max-width:680px;padding-top:8px;}
 .urun-liste h3{font-family:'Fraunces',serif;font-weight:400;font-size:20px;margin:22px 0 6px;}
 .ul-satir{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px solid var(--border);}
@@ -1338,11 +1338,13 @@ function renderMenu(sube) {
       if(!u.tukendi) doubleOf[tek.id]=u.fiyat;
       return false;
     });
+    // Tostlar fotoğrafı gelene kadar satır halinde durur
+    var satir=kat.id==='tost'?asil.filter(function(u){ return !u.foto&&!u.video; }):[];
     var satirlar=function(l){ return l.map(function(u){
       var bilgi=[u.aciklama?T(u.aciklama):'', u.kalori&&u.kalori!=='0'?u.kalori+' kcal':'', u.tukendi?'Tükendi':''].filter(Boolean).join(', ').replace(/\., /g,'. ');
       return '<div class="ul-satir'+(u.tukendi?' tukendi':'')+'"><div><div class="ul-ad">'+T(u.ad)+'</div>'+(bilgi?'<div class="ul-bilgi">'+bilgi+'</div>':'')+'</div><div class="ul-fiyat">'+TFiyat(u.fiyat)+'</div></div>';
     }).join(''); };
-    var uH=asil.map(function(u){
+    var uH=asil.filter(function(u){ return satir.indexOf(u)<0; }).map(function(u){
       var pidx = POPUP_DATA.length;
       var bitmis=u.video?BITMIS_FOTO[u.id]:'';
       POPUP_DATA.push({ad:T(u.ad),fiyat:u.fiyat||'',ikinci:doubleOf[u.id]||'',aciklama:T(u.aciklama||''),foto:bitmis||u.foto||'',video:bitmis?u.video:'',emoji:u.emoji||'',servis:T(u.servis||''),kalori:u.kalori||'',alerjen:(Array.isArray(u.alerjen)?u.alerjen:[])});
@@ -1365,7 +1367,7 @@ function renderMenu(sube) {
       return h;
     }).join('');
     if(kat.id==='mesrubat') uH='<p class="menu-dipnot">'+T('Su ve soda yalnızca gel-al veya sipariş yanında servis edilir.')+'</p>'+uH;
-    if(ekstralar.length) uH+='<div class="urun-liste"><h3>'+T('Ekstralar')+'</h3>'+satirlar(ekstralar)+'</div>';
+    if(satir.length||ekstralar.length) uH+='<div class="urun-liste">'+satirlar(satir)+(ekstralar.length?'<h3>'+T('Ekstralar')+'</h3>'+satirlar(ekstralar):'')+'</div>';
     var rk=KAT_RENK[kat.id]||YEDEK_RENK[katIdx%YEDEK_RENK.length];
     var adSade=katEmoji?String(kat.label||'').replace(katEmoji,'').trim():'';
     // data-kat: FAB kategori listesi buradan beslenir — emoji korunur, ad çevrilir

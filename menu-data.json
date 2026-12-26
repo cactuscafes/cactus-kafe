@@ -1625,7 +1625,7 @@
           "aciklama": "",
           "foto": "",
           "video": "",
-          "gizli": false,
+          "gizli": true,
           "tukendi": false,
           "servis": "",
           "kalori": "560",

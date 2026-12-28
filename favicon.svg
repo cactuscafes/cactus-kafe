@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Arkaplan -->
-  <rect width="32" height="32" rx="7" fill="#14271d"/>
-  <!-- Çizgisel kaktüs (marka altını) -->
-  <g fill="none" stroke="#c8a86a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Gövde -->
-    <path d="M13.4,27 L13.4,12 Q13.4,8.2 16,8.2 Q18.6,8.2 18.6,12 L18.6,27"/>
-    <!-- Sol kol -->
-    <path d="M13.4,18 L11,18 Q8.6,18 8.6,15.4 L8.6,13.2"/>
-    <!-- Sağ kol -->
-    <path d="M18.6,20 L21,20 Q23.4,20 23.4,17.4 L23.4,15.2"/>
-    <!-- Saksı -->
-    <path d="M12,26.6 L20,26.6 L19,30.4 L13,30.4 Z" stroke-width="1.8"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" rx="132" fill="#154227"/><g transform="translate(34 74)"><path fill="#f7f0e1" d="M455 20L441 20C437 42 424 50 404 45C370 33 335 20 293 20C168 20 78 110 78 226C78 345 168 432 295 432C362 432 414 404 452 362L452 322C414 366 374 390 322 390C246 390 204 326 204 226C204 124 246 60 315 60C378 60 426 100 441 160L455 160Z"/><g fill="none" stroke="#e0ab5a" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="74" d="M338 318V152"/><path stroke-width="36" d="M338 268H274V206M338 236H402V174"/></g></g></svg>

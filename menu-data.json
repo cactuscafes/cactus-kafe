@@ -676,7 +676,7 @@
         {
           "id": "si1",
           "ad": "Espresso",
-          "fiyat": "160",
+          "fiyat": "185",
           "emoji": "☕",
           "aciklama": "Tek shot, saf ve yoğun.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776810402086-gr51itp52g.jpg",
@@ -690,7 +690,7 @@
         {
           "id": "si23",
           "ad": "Double Espresso",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -704,7 +704,7 @@
         {
           "id": "si2",
           "ad": "Macchiato",
-          "fiyat": "180",
+          "fiyat": "205",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -720,7 +720,7 @@
         {
           "id": "si3",
           "ad": "Americano",
-          "fiyat": "210",
+          "fiyat": "240",
           "emoji": "☕",
           "aciklama": "Espresso + sıcak su.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727352342-ehfecl84wc.jpg",
@@ -734,7 +734,7 @@
         {
           "id": "si4",
           "ad": "Cortado",
-          "fiyat": "210",
+          "fiyat": "240",
           "emoji": "☕",
           "aciklama": "Espresso + eşit oranda süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727397164-mgw26n8uy6.jpg",
@@ -750,7 +750,7 @@
         {
           "id": "si5",
           "ad": "Latte",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🥛",
           "aciklama": "Espresso + bol buharda süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727495308-6f6qjhj5e86.jpg",
@@ -766,7 +766,7 @@
         {
           "id": "si6",
           "ad": "Caramel Latte",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🥛",
           "aciklama": "Latte + karamel sos.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727507883-szbklo5gk2b.jpg",
@@ -782,7 +782,7 @@
         {
           "id": "si7",
           "ad": "Vanilla Latte",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🥛",
           "aciklama": "Latte + vanilya özü.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727520540-mka5c2z7e2g.jpg",
@@ -798,7 +798,7 @@
         {
           "id": "si8",
           "ad": "Hazelnut Latte",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🥛",
           "aciklama": "Latte + fındık aroması.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727533871-gwkywhvi6uc.jpg",
@@ -815,7 +815,7 @@
         {
           "id": "si9",
           "ad": "Flat White",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "☕",
           "aciklama": "Double espresso + mikroköpük süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727558441-5hvmkz2v4zb.jpg",
@@ -831,7 +831,7 @@
         {
           "id": "si10",
           "ad": "Cappuccino",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "☕",
           "aciklama": "Espresso + süt + köpük.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727570901-lmo6dtcy9vn.jpg",
@@ -847,7 +847,7 @@
         {
           "id": "si11",
           "ad": "Mocha",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🍫",
           "aciklama": "Espresso + çikolata + süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727582053-e7hk1mbdcoj.jpg",
@@ -864,7 +864,7 @@
         {
           "id": "si12",
           "ad": "White Mocha",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🍫",
           "aciklama": "Espresso + beyaz çikolata + süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727596660-0mrceupsdkda.jpg",
@@ -881,7 +881,7 @@
         {
           "id": "si13",
           "ad": "Filtre Kahve",
-          "fiyat": "210",
+          "fiyat": "240",
           "emoji": "☕",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727899847-0uapro1z2jw.jpg",
@@ -895,7 +895,7 @@
         {
           "id": "si14",
           "ad": "Türk Kahvesi",
-          "fiyat": "160",
+          "fiyat": "185",
           "emoji": "☕",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727913664-o1ylbzawcqr.jpg",
@@ -909,7 +909,7 @@
         {
           "id": "si15",
           "ad": "Double Türk Kahvesi",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -923,7 +923,7 @@
         {
           "id": "si16",
           "ad": "Dibek Kahvesi",
-          "fiyat": "160",
+          "fiyat": "185",
           "emoji": "☕",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727929342-raq35d63u6n.jpg",
@@ -939,7 +939,7 @@
         {
           "id": "si17",
           "ad": "Salep",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌾",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727945878-rubbh31xxzc.jpg",
@@ -955,7 +955,7 @@
         {
           "id": "si18",
           "ad": "Sıcak Çikolata",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🍫",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776727956506-jxj4q3vw7c.jpg",
@@ -972,7 +972,7 @@
         {
           "id": "si19",
           "ad": "Bardak Süt",
-          "fiyat": "110",
+          "fiyat": "125",
           "emoji": "🥛",
           "aciklama": "",
           "foto": "",
@@ -988,7 +988,7 @@
         {
           "id": "si20",
           "ad": "Ballı Süt",
-          "fiyat": "160",
+          "fiyat": "185",
           "emoji": "🍯",
           "aciklama": "",
           "foto": "",
@@ -1004,7 +1004,7 @@
         {
           "id": "si21",
           "ad": "Çay",
-          "fiyat": "80",
+          "fiyat": "90",
           "emoji": "🍵",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777374348880-02aaq9sur70p.jpg",
@@ -1018,7 +1018,7 @@
         {
           "id": "sicak_1780960290812",
           "ad": "Karton Bardak Çay",
-          "fiyat": "100",
+          "fiyat": "115",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -1032,7 +1032,7 @@
         {
           "id": "sicak_1783020321118",
           "ad": "Ekstra Shot Espresso",
-          "fiyat": "40",
+          "fiyat": "45",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -1052,7 +1052,7 @@
         {
           "id": "so1",
           "ad": "Ice Americano",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🧊",
           "aciklama": "Espresso + soğuk su + buz.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376456782-dvmez1zqggb.jpg",
@@ -1066,7 +1066,7 @@
         {
           "id": "so2",
           "ad": "Ice Latte",
-          "fiyat": "240",
+          "fiyat": "275",
           "emoji": "🧊",
           "aciklama": "Espresso + soğuk süt + buz.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376465169-z20gqm8j2yg.jpg",
@@ -1082,7 +1082,7 @@
         {
           "id": "so3",
           "ad": "Ice Flat White",
-          "fiyat": "250",
+          "fiyat": "290",
           "emoji": "🧊",
           "aciklama": "Double espresso + soğuk süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376472554-bhvkujpcvrs.jpg",
@@ -1098,7 +1098,7 @@
         {
           "id": "so4",
           "ad": "Ice Mocha",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🍫",
           "aciklama": "Espresso + çikolata + soğuk süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376481177-00o1bip8xiu1m.jpg",
@@ -1115,7 +1115,7 @@
         {
           "id": "so5",
           "ad": "Ice White Mocha",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🍫",
           "aciklama": "Espresso + beyaz çikolata + buz.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376490465-yxn39t05fur.jpg",
@@ -1132,7 +1132,7 @@
         {
           "id": "so6",
           "ad": "Ice Caramel Latte",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🧊",
           "aciklama": "Espresso + karamel + soğuk süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376498286-qmw9pdd6u4.jpg",
@@ -1148,7 +1148,7 @@
         {
           "id": "so7",
           "ad": "Ice Caramel Macchiato",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🧊",
           "aciklama": "Espresso + vanilya + karamel + buz.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376505880-z42tst3mknd.jpg",
@@ -1164,7 +1164,7 @@
         {
           "id": "so8",
           "ad": "Ice Hazelnut Latte",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🧊",
           "aciklama": "Espresso + fındık + soğuk süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376513870-4v27pjw2j3t.jpg",
@@ -1181,7 +1181,7 @@
         {
           "id": "so9",
           "ad": "Ice Vanilla Latte",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🧊",
           "aciklama": "Espresso + vanilya + soğuk süt.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376521435-8uq87mmifig.jpg",
@@ -1197,7 +1197,7 @@
         {
           "id": "so10",
           "ad": "Ice Filtre",
-          "fiyat": "230",
+          "fiyat": "265",
           "emoji": "🧊",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1777376456782-dvmez1zqggb.jpg",
@@ -1225,7 +1225,7 @@
         {
           "id": "soguk_1785092494476",
           "ad": "Ekstra Shot Espresso",
-          "fiyat": "40",
+          "fiyat": "45",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -1253,7 +1253,7 @@
         {
           "id": "soguk_1785690665696",
           "ad": "Sütlü Ice Filtre",
-          "fiyat": "240",
+          "fiyat": "275",
           "emoji": "☕",
           "aciklama": "",
           "foto": "",
@@ -1273,7 +1273,7 @@
         {
           "id": "ko3",
           "ad": "Pink Wind",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "🍉",
           "aciklama": "Karpuz, limonata, çilek",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728937269-35awlkgxl06.jpg",
@@ -1287,7 +1287,7 @@
         {
           "id": "kokteyl_1781196197365",
           "ad": "Kuzu Firarda",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "☕",
           "aciklama": "Kuzukulağı, limon",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1781274774939-chzcnxbw7gd.jpg",
@@ -1303,7 +1303,7 @@
         {
           "id": "kokteyl_1781196213643",
           "ad": "Apollo",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "☕",
           "aciklama": "Mango, hindistan cevizi, tarçın",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1781274783935-vifh1rg8lk.jpg",
@@ -1317,7 +1317,7 @@
         {
           "id": "kokteyl_1781196219910",
           "ad": "Zeus",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "☕",
           "aciklama": "Acı portakal, çilek, karanfil",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1781274790597-ylu8fhlyqf.jpg",
@@ -1331,7 +1331,7 @@
         {
           "id": "kokteyl_1783112441077",
           "ad": "Midnight Espresso",
-          "fiyat": "260",
+          "fiyat": "300",
           "emoji": "☕",
           "aciklama": "Espresso, vanilya, çikolata, karamel",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1783112438930-jc4zpi3z67k.jpg",
@@ -1352,7 +1352,7 @@
         {
           "id": "v1",
           "ad": "Churchill",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "🍊",
           "aciklama": "Soda + limon + tuz",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728707952-zcsjoamknx.jpg",
@@ -1366,7 +1366,7 @@
         {
           "id": "v2",
           "ad": "Cool Lime",
-          "fiyat": "210",
+          "fiyat": "240",
           "emoji": "🍋",
           "aciklama": "",
           "foto": "",
@@ -1380,7 +1380,7 @@
         {
           "id": "v3",
           "ad": "Frozen",
-          "fiyat": "240",
+          "fiyat": "275",
           "emoji": "🧊",
           "aciklama": "Karpuz, çilek, orman meyvesi, yeşil elma",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728736901-nikwuvmbqtq.jpg",
@@ -1394,7 +1394,7 @@
         {
           "id": "v4",
           "ad": "Milkshake",
-          "fiyat": "240",
+          "fiyat": "275",
           "emoji": "🥤",
           "aciklama": "Çikolata, çilek, vanilya",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728748901-ydryyk6dmzn.jpg",
@@ -1410,7 +1410,7 @@
         {
           "id": "v5",
           "ad": "Limonata",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "🍋",
           "aciklama": "Ev yapımı",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728759861-9lb8jn45wmm.jpg",
@@ -1424,7 +1424,7 @@
         {
           "id": "v6",
           "ad": "Çilekli Limonata",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🍓",
           "aciklama": "Ev yapımı limonata + çilek",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728770814-9qe3khp3yhm.jpg",
@@ -1444,7 +1444,7 @@
         {
           "id": "tat1",
           "ad": "Spoonful",
-          "fiyat": "300",
+          "fiyat": "345",
           "emoji": "🥄",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1781559607173-qfn0k3t1l1o.jpg",
@@ -1462,7 +1462,7 @@
         {
           "id": "tat2",
           "ad": "Dubai Spoonful",
-          "fiyat": "330",
+          "fiyat": "380",
           "emoji": "🥄",
           "aciklama": "",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1781559612218-i9n9xabyvq.jpg",
@@ -1482,7 +1482,7 @@
         {
           "id": "kur1",
           "ad": "Cevizli Çikolatalı Kurabiye",
-          "fiyat": "180",
+          "fiyat": "205",
           "emoji": "🍪",
           "aciklama": "Ev yapımı tereyağlı, cevizli, çikolatalı",
           "foto": "",
@@ -1516,7 +1516,7 @@
         {
           "id": "tatlilar_1782761149437",
           "ad": "Lotus Pasta",
-          "fiyat": "300",
+          "fiyat": "345",
           "emoji": "",
           "aciklama": "",
           "foto": "",
@@ -1659,7 +1659,7 @@
         {
           "id": "tost_1782577439192",
           "ad": "Kaşarlı Sosyete Tostu",
-          "fiyat": "180",
+          "fiyat": "205",
           "emoji": "🌭",
           "aciklama": "1 adet kare ekmek",
           "foto": "",
@@ -1677,7 +1677,7 @@
         {
           "id": "tost_1782577467915",
           "ad": "Sucuklu Sosyete Tostu",
-          "fiyat": "180",
+          "fiyat": "205",
           "emoji": "🌭",
           "aciklama": "1 adet kare ekmek",
           "foto": "",
@@ -1695,7 +1695,7 @@
         {
           "id": "tost_1782577486875",
           "ad": "Karışık Sosyete Tostu",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "🌭",
           "aciklama": "1 adet kare ekmek",
           "foto": "",
@@ -1719,7 +1719,7 @@
         {
           "id": "c1",
           "ad": "Ihlamur",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌼",
           "aciklama": "Taze ihlamur çiçeği demlemesi.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355483093-e7epxn3gte5.jpg",
@@ -1733,7 +1733,7 @@
         {
           "id": "c2",
           "ad": "Adaçayı",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌿",
           "aciklama": "Taze adaçayı yapraklarından.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355507035-pgaoaqavgx.jpg",
@@ -1747,7 +1747,7 @@
         {
           "id": "c3",
           "ad": "Melisa Çayı",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌿",
           "aciklama": "Melisa + hafif limon aroması.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728436917-yk5y6gypn5.jpg",
@@ -1761,7 +1761,7 @@
         {
           "id": "c4",
           "ad": "Hibiskus, Kuşburnu",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌺",
           "aciklama": "Hibiskus ve kuşburnu, ekşimsi.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1776728449992-a4lrthuxk5p.jpg",
@@ -1775,7 +1775,7 @@
         {
           "id": "c5",
           "ad": "Papatya",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🌼",
           "aciklama": "Papatya çiçeği demlemesi.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355522489-j5h39trsm7m.jpg",
@@ -1789,7 +1789,7 @@
         {
           "id": "c6",
           "ad": "Yeşil Çay",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🍵",
           "aciklama": "Hafif demlenmiş, antioksidan.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355534991-a2pwcsoq4vb.jpg",
@@ -1803,7 +1803,7 @@
         {
           "id": "c7",
           "ad": "Kış Çayı",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "❄️",
           "aciklama": "Tarçın + karanfil + zencefil.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355546678-zl50zd0jscf.jpg",
@@ -1817,7 +1817,7 @@
         {
           "id": "c8",
           "ad": "Mavi Kelebek Çayı",
-          "fiyat": "220",
+          "fiyat": "255",
           "emoji": "🦋",
           "aciklama": "Mavi kelebek çiçeği demlemesi, renk değiştirir.",
           "foto": "https://soft-block-e14ccactus-foto-uploader.batuhanbulut.workers.dev/menu/1794355558441-w6wv02f85bq.jpg",
@@ -1837,7 +1837,7 @@
         {
           "id": "m1",
           "ad": "Su",
-          "fiyat": "30",
+          "fiyat": "35",
           "emoji": "💧",
           "aciklama": "",
           "foto": "foto-su-pet.jpg",
@@ -1851,7 +1851,7 @@
         {
           "id": "m2",
           "ad": "Sade Soda",
-          "fiyat": "90",
+          "fiyat": "105",
           "emoji": "🫧",
           "aciklama": "Karbonatlı maden suyu.",
           "foto": "https://cactuscafes.com/foto-soda.jpg",
@@ -1865,7 +1865,7 @@
         {
           "id": "m3",
           "ad": "Enerji İçeceği",
-          "fiyat": "200",
+          "fiyat": "230",
           "emoji": "⚡",
           "aciklama": "Red Bull veya Monster",
           "foto": "foto-enerji.jpg",
